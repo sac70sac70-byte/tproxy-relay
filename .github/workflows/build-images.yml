@@ -13,30 +13,20 @@ jobs:
     timeout-minutes: 45
 
     steps:
-           - name: Checkout v1.2.0
+      - name: Checkout upstream source
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: yourO2xygen/tproxy-relay
           ref: 0cf719b1b5da1a979f13a684033cce4c24c5df86
 
       - name: Build Telegram WEB relay
-        run: |
-          docker build \
-            -t tproxy-relay:v1.2.0 \
-            -f deploy/relay/Dockerfile .
+        run: docker build -t tproxy-relay:v1.2.0 -f deploy/relay/Dockerfile .
 
       - name: Build Telegram MTProxy
-        run: |
-          docker build \
-            -t tproxy-mtproxy:v1.2.0 \
-            deploy/mtproxy
+        run: docker build -t tproxy-mtproxy:v1.2.0 deploy/mtproxy
 
       - name: Export Docker images
-        run: |
-          docker save \
-            -o tproxy-images-v1.2.0.tar \
-            tproxy-relay:v1.2.0 \
-            tproxy-mtproxy:v1.2.0
+        run: docker save -o tproxy-images-v1.2.0.tar tproxy-relay:v1.2.0 tproxy-mtproxy:v1.2.0
 
       - name: Upload Docker images
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
