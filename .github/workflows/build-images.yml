@@ -13,10 +13,11 @@ jobs:
     timeout-minutes: 45
 
     steps:
-      - name: Checkout v1.2.0
+           - name: Checkout v1.2.0
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: v1.2.0
+          repository: yourO2xygen/tproxy-relay
+          ref: 0cf719b1b5da1a979f13a684033cce4c24c5df86
 
       - name: Build Telegram WEB relay
         run: |
